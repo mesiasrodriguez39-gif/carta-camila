@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para Camila Lisbeth Moreno 💜❤️</title>
+    <!-- Google Fonts para una tipografía romántica y elegante -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Lora:ital,wght@0,400..700;1,400..700&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS para utilidades responsivas -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <style>
+        /* Configuración base y fondo negro profundo con degradado radial sutil */
+        :root {
+            --bg-dark: #050308;
+            --accent-purple: #a855f7;
+            --accent-red: #e11d48;
+            --accent-gold: #f5d0fe;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            background-image: 
+                radial-gradient(circle at 20% 25%, rgba(88, 28, 135, 0.16) 0%, transparent 45%),
+                radial-gradient(circle at 80% 75%, rgba(159, 18, 57, 0.14) 0%, transparent 45%),
+                radial-gradient(circle at 50% 50%, rgba(46, 16, 101, 0.1) 0%, #050308 80%);
+            color: #f3e8ff;
+            font-family: 'Lora', serif;
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Fuentes personalizadas */
+        .font-script {
+            font-family: 'Great Vibes', cursive;
+        }
+        .font-serif-title {
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* Contenedor de fondo para partículas flotantes */
+        #floating-bg {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        /* Animación de flotación suave para los corazones y lotos de fondo */
+        @keyframes floatUp {
+            0% {
+                transform: translateY(105vh) rotate(0deg) scale(0.8);
+                opacity: 0;
+            }
+            15% {
+                opacity: 0.75;
+            }
+            85% {
+                opacity: 0.6;
+            }
+            100% {
+                transform: translateY(-15vh) rotate(25deg) scale(1.1);
+                opacity: 0;
+            }
+        }
+
+        @keyframes pulseGlow {
+            0%, 100% {
+                filter: drop-shadow(0 0 6px rgba(168, 85, 247, 0.45));
+                transform: scale(1);
+            }
+            50% {
+                filter: drop-shadow(0 0 14px rgba(225, 29, 72, 0.65));
+                transform: scale(1.06);
+            }
+        }
+
+        @keyframes sway {
+            0%, 100% {
+                transform: translateX(0px) rotate(-2deg);
+            }
+            50% {
+                transform: translateX(8px) rotate(2deg);
+            }
+        }
+
+        .floating-item {
+            position: absolute;
+            bottom: -10vh;
+            animation: floatUp linear infinite;
+            will-change: transform, opacity;
+            user-select: none;
+        }
+
+        /* Flores de loto fijas y elegantes en las esquinas */
+        .corner-lotus {
+            position: fixed;
+            z-index: 2;
+            pointer-events: none;
+            opacity: 0.78;
+            filter: drop-shadow(0 0 12px rgba(192, 132, 252, 0.35));
+            animation: sway 6s ease-in-out infinite;
+        }
+
+        .lotus-tl { top: -15px; left: -15px; width: clamp(110px, 18vw, 190px); transform-origin: top left; animation-delay: 0s; }
+        .lotus-tr { top: -15px; right: -15px; width: clamp(110px, 18vw, 190px); transform: scaleX(-1); animation-delay: 1.5s; }
+        .lotus-bl { bottom: -15px; left: -15px; width: clamp(110px, 18vw, 190px); transform: scaleY(-1); animation-delay: 3s; }
+        .lotus-br { bottom: -15px; right: -15px; width: clamp(110px, 18vw, 190px); transform: scale(-1, -1); animation-delay: 4.5s; }
+
+        /* Pantalla de apertura (Sobre / Botón inicial) */
+        #intro-screen {
+            position: fixed;
+            inset: 0;
+            z-index: 50;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: radial-gradient(circle at center, #140821 0%, #050308 75%);
+            transition: opacity 1s ease, visibility 1s ease, transform 1s ease;
+            padding: 1.5rem;
+            text-align: center;
+        }
+
+        #intro-screen.hidden-intro {
+            opacity: 0;
+            visibility: hidden;
+            transform: scale(1.06);
+            pointer-events: none;
+        }
+
+        .open-btn {
+            background: linear-gradient(135deg, rgba(126, 34, 206, 0.85), rgba(190, 18, 60, 0.85));
+            border: 1px solid rgba(245, 208, 254, 0.45);
+            box-shadow: 0 0 25px rgba(168, 85, 247, 0.4), inset 0 0 12px rgba(255, 255, 255, 0.15);
+            transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .open-btn:hover {
+            transform: translateY(-3px) scale(1.04);
+            box-shadow: 0 0 38px rgba(225, 29, 72, 0.55), 0 0 20px rgba(168, 85, 247, 0.5);
+        }
+
+        .open-btn:active {
+            transform: scale(0.97);
+        }
+
+        /* Tarjeta principal estilo carta (Glassmorphism sutil + borde degradado) */
+        .letter-wrapper {
+            position: relative;
+            z-index: 10;
+            opacity: 0;
+            transform: translateY(30px) scale(0.98);
+            transition: opacity 1.2s ease 0.2s, transform 1.2s cubic-bezier(0.22, 1, 0.36, 1) 0.2s;
+        }
+
+        .letter-wrapper.revealed {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+
+        .letter-card-border {
+            position: relative;
+            padding: 1.5px;
+            border-radius: 1.5rem;
+            background: linear-gradient(
+                135deg,
+                rgba(192, 132, 252, 0.55),
+                rgba(225, 29, 72, 0.45),
+                rgba(253, 230, 138, 0.3),
+                rgba(168, 85, 247, 0.5)
+            );
+            box-shadow:
+                0 25px 60px -15px rgba(0, 0, 0, 0.9),
+                0 0 40px rgba(147, 51, 234, 0.18),
+                0 0 25px rgba(225, 29, 72, 0.12);
+        }
+
+        .letter-card-inner {
+            background: rgba(10, 6, 16, 0.84);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border-radius: calc(1.5rem - 1.5px);
+        }
+
+        /* Estilo del texto exacto de la carta */
+        .letter-body {
+            line-height: 1.95;
+            letter-spacing: 0.015em;
+            color: #f5ecff;
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6);
+        }
+
+        /* Línea divisoria ornamental */
+        .ornament-line {
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(216, 180, 254, 0.5), rgba(244, 63, 94, 0.5), transparent);
+        }
+
+        /* Corazones que aparecen al hacer clic */
+        .click-heart {
+            position: fixed;
+            pointer-events: none;
+            z-index: 60;
+            font-size: 1.4rem;
+            animation: clickPop 1.3s ease-out forwards;
+            user-select: none;
+        }
+
+        @keyframes clickPop {
+            0% {
+                transform: translate(-50%, -50%) scale(0.5);
+                opacity: 1;
+            }
+            40% {
+                transform: translate(-50%, -95%) scale(1.25);
+                opacity: 0.95;
+            }
+            100% {
+                transform: translate(-50%, -180%) scale(0.9);
+                opacity: 0;
+            }
+        }
+
+        /* Lluvia del botón "Enviar un abrazo" */
+        .hug-particle {
+            position: fixed;
+            top: -60px;
+            z-index: 55;
+            pointer-events: none;
+            animation: hugFall linear forwards;
+            user-select: none;
+        }
+
+        @keyframes hugFall {
+            0% {
+                transform: translateY(-40px) rotate(0deg) scale(0.8);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 0.9;
+            }
+            100% {
+                transform: translateY(112vh) rotate(360deg) scale(1.05);
+                opacity: 0;
+            }
+        }
+
+        /* Mensaje flotante discreto al enviar abrazo */
+        #hug-toast {
+            position: fixed;
+            bottom: 24px;
+            left: 50%;
+            transform: translateX(-50%) translateY(20px);
+            opacity: 0;
+            z-index: 70;
+            pointer-events: none;
+            transition: all 0.5s ease;
+        }
+
+        #hug-toast.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+    </style>
+</head>
+<body class="selection:bg-purple-500/40 selection:text-white">
+
+    <!-- Definición SVG reutilizable de Flor de Loto elegante -->
+    <svg width="0" height="0" style="position:absolute;">
+        <defs>
+            <linearGradient id="lotusOuter" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#f5d0fe" stop-opacity="0.95"/>
+                <stop offset="55%" stop-color="#a855f7" stop-opacity="0.88"/>
+                <stop offset="100%" stop-color="#581c87" stop-opacity="0.75"/>
+            </linearGradient>
+            <linearGradient id="lotusInner" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#ffffff" stop-opacity="0.98"/>
+                <stop offset="45%" stop-color="#f0abfc" stop-opacity="0.9"/>
+                <stop offset="100%" stop-color="#c026d3" stop-opacity="0.8"/>
+            </linearGradient>
+            <linearGradient id="lotusCenter" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#ffe4e6" stop-opacity="0.98"/>
+                <stop offset="60%" stop-color="#e879f9" stop-opacity="0.92"/>
+                <stop offset="100%" stop-color="#be123c" stop-opacity="0.85"/>
+            </linearGradient>
+            <g id="lotus-symbol" viewBox="0 0 120 120">
+                <!-- Pétalos exteriores -->
+                <path d="M60,82 C38,85 18,70 10,48 C28,50 45,62 60,82 Z" fill="url(#lotusOuter)"/>
+                <path d="M60,82 C82,85 102,70 110,48 C92,50 75,62 60,82 Z" fill="url(#lotusOuter)"/>
+                <!-- Pétalos medios -->
+                <path d="M60,82 C32,72 20,45 24,25 C42,35 54,56 60,82 Z" fill="url(#lotusInner)"/>
+                <path d="M60,82 C88,72 100,45 96,25 C78,35 66,56 60,82 Z" fill="url(#lotusInner)"/>
+                <!-- Pétalos internos cercanos al centro -->
+                <path d="M60,82 C44,64 40,36 46,18 C55,32 58,56 60,82 Z" fill="url(#lotusInner)" opacity="0.92"/>
+                <path d="M60,82 C76,64 80,36 74,18 C65,32 62,56 60,82 Z" fill="url(#lotusInner)" opacity="0.92"/>
+                <!-- Pétalo central -->
+                <path d="M60,82 C48,58 48,30 60,10 C72,30 72,58 60,82 Z" fill="url(#lotusCenter)"/>
+                <!-- Base y destello -->
+                <ellipse cx="60" cy="83" rx="18" ry="4.5" fill="#fde047" opacity="0.35"/>
+                <circle cx="60" cy="79" r="3" fill="#fef08a" opacity="0.9"/>
+            </g>
+        </defs>
+    </svg>
+
+    <!-- Flores de loto decorativas en las 4 esquinas -->
+    <svg class="corner-lotus lotus-tl" viewBox="0 0 120 120" aria-hidden="true"><use href="#lotus-symbol"/></svg>
+    <svg class="corner-lotus lotus-tr" viewBox="0 0 120 120" aria-hidden="true"><use href="#lotus-symbol"/></svg>
+    <svg class="corner-lotus lotus-bl" viewBox="0 0 120 120" aria-hidden="true"><use href="#lotus-symbol"/></svg>
+    <svg class="corner-lotus lotus-br" viewBox="0 0 120 120" aria-hidden="true"><use href="#lotus-symbol"/></svg>
+
+    <!-- Capa de elementos flotantes de fondo -->
+    <div id="floating-bg" aria-hidden="true"></div>
+
+    <!-- Pantalla inicial mágica para abrir la carta -->
+    <div id="intro-screen">
+        <div class="mb-6" style="animation: pulseGlow 3s ease-in-out infinite;">
+            <svg width="92" height="92" viewBox="0 0 120 120" aria-hidden="true">
+                <use href="#lotus-symbol"/>
+            </svg>
+        </div>
+        <p class="text-purple-200/80 text-sm sm:text-base tracking-[0.2em] uppercase mb-2">Con todo mi corazón</p>
+        <h1 class="font-script text-5xl sm:text-6xl md:text-7xl text-transparent bg-clip-text bg-gradient-to-r from-purple-200 via-pink-200 to-rose-300 mb-8 drop-shadow">
+            Para Camila Lisbeth Moreno
+        </h1>
+        <button id="open-letter-btn" class="open-btn px-8 py-4 rounded-full text-white font-medium text-base sm:text-lg tracking-wide flex items-center gap-3 cursor-pointer">
+            <span>Abrir tu carta 💌</span>
+        </button>
+    </div>
+
+    <!-- Contenedor principal de la carta -->
+    <main class="relative z-10 min-h-screen w-full flex items-center justify-center px-4 py-12 sm:px-6 md:py-16">
+        <article id="letter-container" class="letter-wrapper w-full max-w-3xl">
+            <div class="letter-card-border">
+                <div class="letter-card-inner px-6 py-10 sm:px-10 sm:py-14 md:px-14 md:py-16">
+                    
+                    <!-- Encabezado con flor de loto y título -->
+                    <header class="text-center mb-8 sm:mb-10">
+                        <div class="flex justify-center mb-3" style="animation: pulseGlow 4s ease-in-out infinite;">
+                            <svg width="58" height="58" viewBox="0 0 120 120" aria-hidden="true">
+                                <use href="#lotus-symbol"/>
+                            </svg>
+                        </div>
+                        <p class="text-xs sm:text-sm uppercase tracking-[0.25em] text-purple-300/75 mb-2">
+                            Un pequeño espacio para ti
+                        </p>
+                        <h2 class="font-script text-4xl sm:text-5xl md:text-6xl text-transparent bg-clip-text bg-gradient-to-r from-purple-200 via-pink-200 to-rose-300 leading-tight py-1">
+                            Para Camila Lisbeth Moreno
+                        </h2>
+                        <div class="flex items-center justify-center gap-3 mt-4 text-lg">
+                            <span>💜</span>
+                            <div class="ornament-line w-20 sm:w-32"></div>
+                            <span>❤️</span>
+                            <div class="ornament-line w-20 sm:w-32"></div>
+                            <span>💜</span>
+                        </div>
+                    </header>
+
+                    <!-- Cuerpo de la carta: Texto EXACTO proporcionado por el usuario -->
+                    <div class="letter-body text-[1rem] sm:text-[1.08rem] md:text-[1.12rem] text-left sm:text-justify font-normal">
+                        <p>Camila Lisbeth Moreno esto se que no se nota el esfuerzo pero quería hacerte algo rápido perdón que sea algo muy simple tampoco es que tuve mucho tiempo estos días sjjsjs, bueno eso no es el punto de esto el punto de todo esto es darte mis palabras de amor como todo los días aún que ayer ya le di besos jsjsj, bueno lo que quiero decirte lo mucho que amo estar a tu lado agradecerte por todo lo que me has soportando y pedir disculpas por qué aveces no saco bastante conversa y aveces nuestro chat se queda amedias de lo que estamos hablando o no sé qué mas responder por que no tengo cabeza en ese instante jsjsj aún que aiga veces que si puedo seguir todo el rato jaja, bueno el echo de esto pequeño espacio es decirte lo jodidamente loco que an sido estos días claro de parte de ambos y lo alegre que me hace verte, si fuera por mi no te permitiría irte a ningún lado que te quedes conmigo que importa quien nos vea las ganas de besarte, agarrar tu cintura siempre que pueda apegarte Ami besarte sentir tus cálidos labios con mis secos labios mi lengua bailando con la tuya y mis manos recorriendo un poco de tu cuerpo tocando una parte de ti para sentirte y agarrarme para no dejarte ir, no sabes lo mucho que me prende la mente cada que estás cerca lo mucho que mis ojos miran cada expresión tuya y tratan de disimular lo embobado que me pongo cuando te tengo a mi lado, como querer abrazarte de la espalda y acercarme a ese cuello sensible y luego a tus orejitas y decirte lo genial que te vez aún que tu pienses que no es para tanto como veo cada detalle de ti buscando más de tus perfecciones y lo mucho que me encantas y lo genial que se siente estar tan cerca de ti, como quisiera poder robarte todo tu tiempo y en un rincón besarte hasta que el aire se nos agote, aferrarme a ti como que sin ti me desvaneciera como cada que estás tu me siento vivo feliz y alegre por qué tú risa y esa hermosa carita me completan cada semana como me arrodillaria solo para poder poner mi cara en tu pecho y sentir tu corazón, como quiero que tu sientas lo acelerado que me pongo con solo un tacto tuyo como no dejo de verte desde el día en el que sabía que no podía pensar en nadie más que no fueras tu, como mi olfanto se pone en alerta cada que huele tu pelo o alguna parte de tu cómo tu con solo una pocas palabras me desarmas por completo como cuando podían me das un beso puedo ser feliz como cuando agarras mi mano siento que todo se soluciona en mi vida como yo mesias tengo tallado es mi corazón tu nombre y como me fruzta que aveces no eh Sido lo suficiente hombre para demostrar que te amo aún que tengo miedo de ser muy cholo o muy intenso para ti ya que no quiero hacerte sentir incómoda ni mal si no que sientas lo que yo siento cada día que te veo a lo lejos así sea en un rincón, te amo y te amo tanto que no puedo conla diabetis que me puede dar por el azúcar que desborda de mi corazón cada que en momentos te pones cariñosa y aún que encantaría que fueras así de cariñosa todos los días amo todo lado de ti amo cada lado que no veo y me sorprende mis sentiemitos son tan profundos que aveces no puedo dejar de pensar en ti amor mío</p>
+                    </div>
+
+                    <!-- Separador inferior -->
+                    <div class="ornament-line w-full my-9 sm:my-10"></div>
+
+                    <!-- Pie de la carta con botón interactivo "Enviar un abrazo" -->
+                    <footer class="flex flex-col items-center gap-5 text-center">
+                        <p class="font-script text-3xl sm:text-4xl text-purple-200/95">
+                            Siempre pensando en ti 💜❤️
+                        </p>
+                        <button id="hug-btn" class="px-6 py-3 rounded-full text-sm sm:text-base font-medium text-purple-100 bg-white/5 hover:bg-purple-500/20 border border-purple-400/35 hover:border-rose-400/55 transition-all duration-300 shadow-[0_0_20px_rgba(168,85,247,0.18)] hover:shadow-[0_0_28px_rgba(225,29,72,0.35)] active:scale-95 cursor-pointer flex items-center gap-2">
+                            <span>Enviar un abrazo 💜❤️</span>
+                        </button>
+                        <p class="text-[11px] sm:text-xs text-purple-300/45 tracking-wider">
+                            Toca cualquier parte de la pantalla para crear más corazones ✨
+                        </p>
+                    </footer>
+                </div>
+            </div>
+        </article>
+    </main>
+
+    <!-- Notificación suave al pulsar el botón de abrazo -->
+    <div id="hug-toast" class="px-5 py-2.5 rounded-full bg-purple-950/90 border border-pink-400/40 text-pink-100 text-sm shadow-lg backdrop-blur-md">
+        ¡Un abrazo gigante lleno de amor enviado! 💜❤️
+    </div>
+
+    <script>
+        // Elementos del DOM
+        const floatingBg = document.getElementById('floating-bg');
+        const introScreen = document.getElementById('intro-screen');
+        const openLetterBtn = document.getElementById('open-letter-btn');
+        const letterContainer = document.getElementById('letter-container');
+        const hugBtn = document.getElementById('hug-btn');
+        const hugToast = document.getElementById('hug-toast');
+
+        // Generar HTML de una pequeña flor de loto SVG
+        function createLotusSVG(size) {
+            return `<svg width="${size}" height="${size}" viewBox="0 0 120 120" style="filter: drop-shadow(0 0 6px rgba(192,132,252,0.45));"><use href="#lotus-symbol"/></svg>`;
+        }
+
+        // Poblar el fondo con corazones morados, rojos y flores de loto flotantes
+        function spawnBackgroundItem(initialDelay = false) {
+            const el = document.createElement('div');
+            el.className = 'floating-item';
+
+            const rand = Math.random();
+            if (rand < 0.38) {
+                el.textContent = '💜';
+                el.style.fontSize = `${Math.random() * 14 + 14}px`;
+            } else if (rand < 0.76) {
+                el.textContent = '❤️';
+                el.style.fontSize = `${Math.random() * 14 + 14}px`;
+            } else {
+                const size = Math.random() * 22 + 24;
+                el.innerHTML = createLotusSVG(size);
+            }
+
+            el.style.left = `${Math.random() * 96 + 2}vw`;
+            const duration = Math.random() * 10 + 12; // 12s a 22s
+            el.style.animationDuration = `${duration}s`;
+            el.style.animationDelay = initialDelay ? `-${Math.random() * duration}s` : '0s';
+
+            floatingBg.appendChild(el);
+
+            // Limpiar el elemento si no es infinito o reciclarlo suavemente
+            setTimeout(() => {
+                if (el.parentNode && !initialDelay) {
+                    el.remove();
+                }
+            }, duration * 1000);
+        }
+
+        // Inicializar partículas flotantes continuas
+        for (let i = 0; i < 24; i++) {
+            spawnBackgroundItem(true);
+        }
+
+        // Añadir nuevas partículas suavemente con el tiempo
+        setInterval(() => {
+            if (floatingBg.children.length < 34) {
+                spawnBackgroundItem(false);
+            }
+        }, 1600);
+
+        // Función para lanzar una lluvia especial de lotos y corazones
+        function triggerCelebrationRain(count = 40) {
+            for (let i = 0; i < count; i++) {
+                setTimeout(() => {
+                    const p = document.createElement('div');
+                    p.className = 'hug-particle';
+
+                    const r = Math.random();
+                    if (r < 0.35) {
+                        p.textContent = '💜';
+                        p.style.fontSize = `${Math.random() * 18 + 18}px`;
+                    } else if (r < 0.70) {
+                        p.textContent = '❤️';
+                        p.style.fontSize = `${Math.random() * 18 + 18}px`;
+                    } else {
+                        const size = Math.random() * 28 + 26;
+                        p.innerHTML = createLotusSVG(size);
+                    }
+
+                    p.style.left = `${Math.random() * 96 + 2}vw`;
+                    const duration = Math.random() * 2.5 + 3.2; // 3.2s a 5.7s
+                    p.style.animationDuration = `${duration}s`;
+
+                    document.body.appendChild(p);
+
+                    setTimeout(() => {
+                        p.remove();
+                    }, duration * 1000 + 200);
+                }, i * 55);
+            }
+        }
+
+        // Abrir la carta con transición mágica
+        openLetterBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            introScreen.classList.add('hidden-intro');
+            letterContainer.classList.add('revealed');
+            triggerCelebrationRain(28);
+        });
+
+        // Botón "Enviar un abrazo"
+        let toastTimeout;
+        hugBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            triggerCelebrationRain(48);
+
+            hugToast.classList.add('show');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                hugToast.classList.remove('show');
+            }, 3200);
+        });
+
+        // Interacción: al hacer clic o tocar cualquier parte de la pantalla, aparecen corazones morados y rojos
+        document.addEventListener('click', (e) => {
+            // Evitar saturar si la pantalla de intro sigue visible y pulsaron el botón
+            const emojis = ['💜', '❤️', '💜', '❤️'];
+            const count = 2; // 2 corazoncitos por clic para un efecto sutil y romántico
+
+            for (let i = 0; i < count; i++) {
+                const heart = document.createElement('span');
+                heart.className = 'click-heart';
+                heart.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+
+                const offsetX = (Math.random() - 0.5) * 26;
+                const offsetY = (Math.random() - 0.5) * 16;
+                heart.style.left = `${e.clientX + offsetX}px`;
+                heart.style.top = `${e.clientY + offsetY}px`;
+                heart.style.fontSize = `${Math.random() * 10 + 18}px`;
+
+                document.body.appendChild(heart);
+                setTimeout(() => heart.remove(), 1350);
+            }
+        });
+    </script>
+</body>
+</html>
